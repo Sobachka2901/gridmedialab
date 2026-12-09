@@ -2,263 +2,374 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Grid Media Lab — Contenido que detiene el scroll</title>
-<link rel="icon" type="image/png" href="/favicon.png">
 <meta name="description" content="Producción audiovisual, contenido para redes, web y pauta digital. Rodaje real + IA para marcas que quieren presencia. Lima, Perú.">
+<meta name="theme-color" content="#F8F3ED">
+<link rel="icon" type="image/png" href="favicon-color.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grid Media Lab — Contenido que detiene el scroll">
+<meta property="og:description" content="Producción audiovisual, contenido para redes, web y pauta digital. Lima, Perú.">
+<meta property="og:url" content="https://gridmedialab.vercel.app/">
+<meta property="og:image" content="https://gridmedialab.vercel.app/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
 <style>
   :root{
-    --crema:#F7F5F0;
-    --tinta:#191428;
-    --tinta-suave:#5A5468;
+    --crema:#F8F3ED;
+    --tinta:#1A1327;
+    --tinta-suave:#5A5366;
     --naranja:#FF6B1A;
     --naranja-hover:#E85A0C;
-    --durazno:#FFD9B8;
-    --lila:#EDE9F7;
-    --blanco:#FFFFFF;
+    --durazno:#FED5B6;
+    --lavanda:#EAE3F2;
+    --linea:rgba(26,19,39,.14);
+    --ancho:1100px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
   body{
-    font-family:'Manrope',sans-serif;
+    font-family:'Bricolage Grotesque',system-ui,sans-serif;
+    font-optical-sizing:auto;
     background:var(--crema);
     color:var(--tinta);
-    line-height:1.65;
+    line-height:1.6;
     overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
   }
-  h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  img,video{max-width:100%;display:block}
+  .wrap{max-width:var(--ancho);margin:0 auto;padding:0 24px}
 
-  /* ---------- BLOBS (formas del logo) ---------- */
-  .blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
-  .blob-naranja{background:var(--naranja)}
-  .blob-durazno{background:var(--durazno)}
-  .blob-lila{background:#C9BCEB}
+  /* ---------- ÓVALOS (firma de la marca: se cruzan y nace un color nuevo) ---------- */
+  .ov{position:absolute;border-radius:50%;pointer-events:none;z-index:0;mix-blend-mode:multiply}
+  .ov-naranja{background:var(--naranja)}
+  .ov-durazno{background:var(--durazno)}
+  .ov-lavanda{background:#D9CDEB}
+  .oscuro .ov{mix-blend-mode:normal}
+  .oscuro .ov-durazno{opacity:.82}
   @keyframes flotar{
-    0%,100%{transform:translateY(0) rotate(0deg)}
-    50%{transform:translateY(-22px) rotate(4deg)}
+    0%,100%{translate:0 0}
+    50%{translate:0 -14px}
   }
-  .flota{animation:flotar 7s ease-in-out infinite}
-  .flota-lento{animation:flotar 10s ease-in-out infinite}
-  @media (prefers-reduced-motion: reduce){.flota,.flota-lento{animation:none}}
+  .flota{animation:flotar 9s ease-in-out infinite}
+  .flota-lento{animation:flotar 13s ease-in-out infinite}
 
-  /* ---------- REVEAL DE TEXTOS ---------- */
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
-  .reveal.visible{opacity:1;transform:translateY(0)}
+  /* ---------- APARICIÓN DE TEXTOS (solo si hay JavaScript) ---------- */
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.visible{opacity:1;transform:none}
   .reveal-d1{transition-delay:.1s}
-  .reveal-d2{transition-delay:.22s}
-  .reveal-d3{transition-delay:.34s}
-  .linea{display:block;overflow:hidden}
-  .linea span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .cargado .linea span{transform:translateY(0)}
-  .cargado .linea:nth-child(2) span{transition-delay:.12s}
-  .cargado .linea:nth-child(3) span{transition-delay:.24s}
+  .reveal-d2{transition-delay:.2s}
+  .reveal-d3{transition-delay:.3s}
+  .linea{display:block;overflow:hidden;padding-bottom:.08em}
+  .js .linea span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .cargado .linea span{transform:none}
+  .js .cargado .linea:nth-child(2) span{transition-delay:.12s}
+  .js .cargado .linea:nth-child(3) span{transition-delay:.24s}
   @media (prefers-reduced-motion: reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    .linea span{transform:none;transition:none}
+    html{scroll-behavior:auto}
+    .flota,.flota-lento{animation:none}
+    .js .reveal,.js .linea span{opacity:1;transform:none;transition:none}
   }
 
-  /* ---------- NAV ---------- */
-  nav{position:sticky;top:0;z-index:60;background:rgba(247,245,240,.85);backdrop-filter:blur(12px)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto}
-  .wordmark{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--tinta);display:flex;align-items:center;gap:9px}
-  .wordmark .iso{width:26px;height:30px;position:relative}
-  .wordmark .iso::before{content:"";position:absolute;top:0;right:0;width:22px;height:26px;border-radius:50%;background:var(--tinta)}
-  .wordmark .iso::after{content:"";position:absolute;bottom:0;left:0;width:14px;height:16px;border-radius:50%;background:var(--naranja)}
-  .wordmark small{font-weight:500;font-size:.6em;letter-spacing:.22em;color:var(--tinta-suave);align-self:flex-end;margin-bottom:3px}
+  /* ---------- NAVEGACIÓN ---------- */
+  nav{position:sticky;top:0;z-index:60;background:rgba(248,243,237,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;max-width:var(--ancho);margin:0 auto}
+  .logo{display:block;flex:none}
+  .logo img{height:40px;width:auto}
+  .nav-links{display:none;list-style:none;gap:30px}
+  .nav-links a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:.98rem;padding:8px 0}
+  .nav-links a:hover{color:var(--naranja)}
+  .nav-acciones{display:flex;align-items:center;gap:10px}
+  .menu-btn{
+    font:inherit;font-weight:700;font-size:.92rem;color:var(--tinta);
+    background:none;border:1.5px solid var(--tinta);border-radius:999px;
+    padding:9px 16px;cursor:pointer;min-height:44px;
+  }
+  .menu-panel{display:none;border-top:1px solid var(--linea);padding:6px 24px 18px}
+  .menu-panel.abierto{display:block}
+  .menu-panel a{display:block;color:var(--tinta);text-decoration:none;font-weight:700;font-size:1.25rem;padding:13px 0;border-bottom:1px solid var(--linea)}
   .btn{
-    display:inline-block;background:var(--naranja);color:var(--blanco);
-    text-decoration:none;font-weight:800;font-size:.95rem;
-    padding:14px 26px;border-radius:999px;
-    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+    display:inline-block;background:var(--naranja);color:#fff;
+    text-decoration:none;font-weight:700;font-size:1rem;
+    padding:14px 26px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;
+    transition:background .15s ease, transform .15s ease;
   }
-  .btn:hover{background:var(--naranja-hover);transform:translateY(-2px)}
-  .btn-sm{padding:10px 20px;font-size:.88rem}
-  .btn-oscuro{background:var(--tinta)}
-  .btn-oscuro:hover{background:#2A2340}
+  .btn:active{transform:scale(.97)}
+  .btn-sm{padding:11px 20px;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
+  @media (hover:hover){
+    .btn:hover{background:var(--naranja-hover)}
+  }
 
-  /* ---------- HERO ---------- */
-  header{position:relative;padding:76px 0 90px;text-align:center;overflow:hidden}
+  /* ---------- PORTADA ---------- */
+  header{position:relative;padding:56px 0 72px;text-align:center;overflow:hidden}
   .hero-tag{
-    display:inline-block;background:var(--lila);color:var(--tinta);
-    font-weight:600;font-size:.85rem;padding:8px 18px;border-radius:999px;margin-bottom:26px;
+    display:inline-block;background:var(--lavanda);color:var(--tinta);
+    font-weight:600;font-size:.82rem;letter-spacing:.01em;padding:8px 16px;border-radius:999px;margin-bottom:24px;
   }
   h1{
-    font-size:clamp(2.6rem,7vw,4.8rem);
-    font-weight:800;line-height:1.02;letter-spacing:-.02em;
-    max-width:14ch;margin:0 auto;
+    font-size:clamp(2.1rem,8.8vw,4.8rem);
+    font-weight:800;line-height:1.03;letter-spacing:-.025em;
+    margin:0 auto;text-wrap:balance;
   }
   h1 .naranja{color:var(--naranja)}
-  .hero-sub{margin:26px auto 0;font-size:1.15rem;color:var(--tinta-suave);max-width:46ch;font-weight:500}
-  .hero-ctas{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .link-quiet{color:var(--tinta);font-weight:800;text-decoration:none;padding:14px 8px;border-bottom:3px solid var(--naranja)}
-  .link-quiet:hover{color:var(--naranja)}
+  .hero-sub{margin:24px auto 0;font-size:1.1rem;color:var(--tinta-suave);max-width:44ch;text-wrap:pretty}
+  .hero-ctas{margin-top:32px;display:flex;gap:10px 18px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .link-quiet{color:var(--tinta);font-weight:700;text-decoration:none;padding:12px 4px;border-bottom:3px solid var(--naranja)}
 
-  /* ---------- HOOKS STRIP ---------- */
+  /* ---------- CIFRAS ---------- */
   .hooks{position:relative;z-index:1}
-  .hooks-inner{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-    max-width:1100px;margin:0 auto;padding:0 24px;
-  }
-  .hook{
-    background:var(--blanco);border-radius:22px;padding:30px 26px;text-align:left;
-    box-shadow:0 2px 0 rgba(25,20,40,.06);
-  }
-  .hook .display{font-size:2.3rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .hooks-inner{max-width:var(--ancho);margin:0 auto;padding:0 24px;display:grid;gap:0}
+  .hook{padding:26px 0;border-top:1px solid var(--linea);text-align:left}
+  .hook:last-child{border-bottom:1px solid var(--linea)}
+  .hook .display{font-size:2.5rem;font-weight:800;letter-spacing:-.025em;line-height:1}
   .hook .display.naranja{color:var(--naranja)}
-  .hook p{font-size:.95rem;color:var(--tinta-suave);margin-top:8px;font-weight:500}
+  .hook p{font-size:1rem;color:var(--tinta-suave);margin-top:10px;max-width:38ch}
 
-  /* ---------- CLIENTES MARQUEE ---------- */
-  .clientes{padding:70px 0 10px;text-align:center}
-  .clientes-label{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-suave);font-weight:600}
-  .marquee{overflow:hidden;margin-top:26px;position:relative}
-  .marquee-track{display:flex;gap:56px;width:max-content;animation:desliza 26s linear infinite}
+  /* ---------- CLIENTES ---------- */
+  .clientes{padding:64px 0 8px;text-align:center}
+  .clientes-label{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-suave);font-weight:600;padding:0 24px}
+  .marquee{overflow:hidden;margin-top:24px}
+  .marquee-track{display:flex;gap:52px;width:max-content;animation:desliza 30s linear infinite;list-style:none}
   @keyframes desliza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
-  .marquee-track span{
-    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.35rem;
-    color:#B9B3C6;white-space:nowrap;
-  }
+  @media (prefers-reduced-motion: reduce){.marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:14px 36px;padding:0 24px}.marquee-track li[aria-hidden]{display:none}}
+  .marquee-track li{font-weight:700;font-size:1.3rem;color:rgba(26,19,39,.38);white-space:nowrap}
 
   /* ---------- SECCIONES ---------- */
-  section{padding:96px 0;position:relative}
-  .sec-tag{display:inline-block;background:var(--durazno);color:#8A4A12;font-weight:700;font-size:.82rem;padding:7px 16px;border-radius:999px;margin-bottom:18px}
-  h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;max-width:22ch}
-  .sec-intro{margin-top:18px;color:var(--tinta-suave);max-width:54ch;font-size:1.08rem;font-weight:500}
+  section{padding:72px 0;position:relative}
+  .sec-tag{display:inline-block;background:var(--durazno);color:var(--tinta);font-weight:700;font-size:.82rem;padding:7px 16px;border-radius:999px;margin-bottom:18px}
+  h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;letter-spacing:-.025em;line-height:1.08;max-width:22ch;text-wrap:balance}
+  h3{font-weight:800;letter-spacing:-.01em}
+  .sec-intro{margin-top:18px;color:var(--tinta-suave);max-width:54ch;font-size:1.08rem;text-wrap:pretty}
   .centrado{text-align:center}
   .centrado h2,.centrado .sec-intro{margin-left:auto;margin-right:auto}
 
   /* servicios */
-  .servicios-grid{margin-top:52px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .servicio{
-    background:var(--blanco);border-radius:24px;padding:36px 32px;
-    transition:transform .2s ease;position:relative;overflow:hidden;
-  }
-  .servicio:hover{transform:translateY(-4px)}
-  .servicio .dot{width:46px;height:52px;position:relative;margin-bottom:20px}
-  .servicio .dot::before{content:"";position:absolute;top:0;right:0;width:38px;height:44px;border-radius:50%;background:var(--lila)}
-  .servicio .dot::after{content:"";position:absolute;bottom:0;left:0;width:24px;height:27px;border-radius:50%;background:var(--naranja)}
-  .servicio h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
-  .servicio p{color:var(--tinta-suave);font-size:1rem;font-weight:500}
+  .servicios-grid{margin-top:44px;display:grid;grid-template-columns:1fr}
+  .servicio{padding:30px 0;border-top:1px solid var(--linea)}
+  .servicio:last-child{border-bottom:1px solid var(--linea)}
+  .par{width:50px;height:50px;position:relative;margin-bottom:18px}
+  .par::before,.par::after{content:"";position:absolute;border-radius:50%;mix-blend-mode:multiply}
+  .par::before{top:0;right:0;width:36px;height:43px;background:var(--durazno);rotate:-18deg}
+  .par::after{bottom:0;left:0;width:27px;height:31px;background:var(--naranja);rotate:14deg}
+  .servicio:nth-child(even) .par::before{background:#D9CDEB}
+  .servicio h3{font-size:1.4rem;margin-bottom:8px}
+  .servicio p{color:var(--tinta-suave);font-size:1.02rem;max-width:46ch}
 
-  /* showreel vertical */
-  .reel-zona{display:flex;align-items:center;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap}
+  /* showreel */
+  .reel-zona{display:flex;align-items:center;justify-content:center;gap:40px;margin-top:44px;flex-wrap:wrap}
   .telefono{
     width:min(300px,78vw);aspect-ratio:9/16;background:var(--tinta);
-    border-radius:38px;border:8px solid var(--tinta);position:relative;overflow:hidden;
-    box-shadow:0 24px 60px rgba(25,20,40,.22);
+    border-radius:38px;border:8px solid var(--tinta);position:relative;overflow:hidden;flex:none;
   }
-  .telefono video,.telefono iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:30px}
-  .reel-placeholder{
-    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    color:rgba(247,245,240,.5);font-size:.85rem;gap:10px;text-align:center;padding:0 20px;
+  .telefono video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:30px}
+  .sonido-btn{
+    position:absolute;left:50%;bottom:16px;translate:-50% 0;z-index:2;white-space:nowrap;
+    font:inherit;font-weight:700;font-size:.88rem;color:var(--tinta);background:var(--crema);
+    border:none;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px;
   }
-  .play-circulo{width:64px;height:64px;border-radius:50%;background:var(--naranja);display:flex;align-items:center;justify-content:center}
-  .play-circulo::after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
-  .reel-notas{max-width:320px;text-align:left}
-  .reel-notas li{list-style:none;padding:14px 0;border-bottom:1px solid rgba(25,20,40,.08);font-weight:600;font-size:1.02rem}
-  .reel-notas li::before{content:"→ ";color:var(--naranja);font-weight:800}
+  .reel-notas{max-width:330px;text-align:left;list-style:none}
+  .reel-notas li{padding:14px 0 14px 26px;border-bottom:1px solid var(--linea);font-weight:600;font-size:1.04rem;position:relative}
+  .reel-notas li::before{content:"";position:absolute;left:0;top:1.35em;width:12px;height:14px;border-radius:50%;background:var(--naranja);rotate:-18deg}
 
-  /* real + IA */
-  .hibrido{background:var(--blanco);border-radius:32px;padding:64px 48px;position:relative;overflow:hidden}
-  .hibrido-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;z-index:1}
-  .hibrido h3{font-size:1.5rem;font-weight:800;margin-bottom:12px}
-  .hibrido h3 .pill{display:inline-block;font-size:.7rem;letter-spacing:.1em;background:var(--lila);color:var(--tinta);border-radius:999px;padding:4px 12px;vertical-align:middle;margin-left:10px;font-family:'Manrope',sans-serif;font-weight:700}
-  .hibrido p{color:var(--tinta-suave);font-weight:500}
+  /* galería de reels */
+  .galeria-cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:64px;text-align:left}
+  .galeria-cab h3{font-size:1.4rem}
+  .galeria-cab span{color:var(--tinta-suave);font-size:.92rem;white-space:nowrap}
+  .galeria{
+    display:flex;gap:14px;margin-top:20px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-left:24px;padding:0 24px 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .galeria::-webkit-scrollbar{display:none}
+  .pieza{flex:none;width:min(62vw,232px);scroll-snap-align:start;text-align:left}
+  .pieza-video{
+    position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--tinta);
+    display:block;width:100%;border:none;padding:0;cursor:pointer;
+  }
+  .pieza-video img,.pieza-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .play{
+    position:absolute;left:14px;bottom:14px;width:48px;height:54px;border-radius:50%;rotate:-14deg;
+    background:var(--naranja);display:flex;align-items:center;justify-content:center;
+  }
+  .play::after{content:"";rotate:14deg;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px}
+  .pieza strong{display:block;margin-top:12px;font-size:1rem;font-weight:700;line-height:1.25}
+  .pieza small{display:block;color:var(--tinta-suave);font-size:.9rem;margin-top:2px}
+
+  /* bloques de color */
+  .bloque{border-radius:32px;padding:44px 26px;position:relative;overflow:hidden}
+  .bloque > *{position:relative;z-index:1}
+  .bloque > .ov{position:absolute;z-index:0}
+  .bloque-lavanda{background:var(--lavanda)}
+  .bloque-durazno{background:var(--durazno)}
+  .bloque-tinta{background:var(--tinta);color:var(--crema)}
+  .bloque-tinta h2{color:var(--crema)}
+  .bloque-tinta .sec-intro,.bloque-tinta p{color:rgba(248,243,237,.72)}
+  .bloque-tinta .sec-tag{background:var(--naranja);color:#fff}
+  .bloque-lavanda .sec-tag{background:var(--crema)}
+  .bloque-durazno .sec-tag{background:var(--crema)}
+  .bloque-lavanda p,.bloque-durazno .sec-intro{color:#463F54}
+
+  .dos-col{display:grid;grid-template-columns:1fr;gap:30px;margin-top:36px}
+  .dos-col h3{font-size:1.45rem;margin-bottom:10px}
+  .pill{display:inline-block;font-size:.68rem;letter-spacing:.1em;background:var(--crema);color:var(--tinta);border-radius:999px;padding:4px 12px;vertical-align:middle;margin-left:8px;font-weight:700}
+
+  /* salud */
+  .salud-lista{list-style:none;margin-top:32px;display:grid;gap:0}
+  .salud-lista li{padding:20px 0;border-top:1px solid rgba(248,243,237,.18)}
+  .salud-lista h3{font-size:1.15rem;color:var(--crema);margin-bottom:4px}
+  .salud-lista p{font-size:.98rem}
+
+  /* casos */
+  .casos{margin-top:44px;display:grid;gap:18px}
+  .caso{border:1.5px solid var(--tinta);border-radius:28px;padding:30px 26px}
+  .caso-cliente{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--naranja)}
+  .caso h3{font-size:1.45rem;line-height:1.15;margin-top:8px}
+  .caso p{color:var(--tinta-suave);margin-top:10px;font-size:1rem}
+  .cifras{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:24px}
+  .cifras b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.025em;line-height:1;font-variant-numeric:tabular-nums}
+  .cifras span{display:block;color:var(--tinta-suave);font-size:.9rem;margin-top:6px;line-height:1.3}
+  .caso-fuente{font-size:.82rem !important;margin-top:20px !important}
 
   /* pauta */
-  .pauta{background:var(--tinta);border-radius:32px;padding:72px 48px;color:var(--crema);position:relative;overflow:hidden}
-  .pauta .sec-tag{background:var(--naranja);color:#fff}
-  .pauta h2{color:var(--crema)}
-  .pauta .sec-intro{color:#B9B3C6}
-  .pauta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;position:relative;z-index:1}
-  .pauta-item{background:rgba(247,245,240,.06);border-radius:18px;padding:26px 22px}
-  .pauta-item h3{font-size:1.1rem;font-weight:800;color:var(--crema);margin-bottom:8px}
-  .pauta-item p{font-size:.93rem;color:#B9B3C6;font-weight:500}
-  .pauta .btn{margin-top:40px}
+  .trio{display:grid;grid-template-columns:1fr;gap:0;margin-top:32px}
+  .trio > div{padding:20px 0;border-top:1px solid rgba(248,243,237,.18)}
+  .trio h3{font-size:1.12rem;color:var(--crema);margin-bottom:4px}
+  .trio p{font-size:.97rem}
+  .bloque .btn{margin-top:32px}
 
   /* proceso */
-  .pasos{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .paso{background:var(--blanco);border-radius:24px;padding:34px 28px}
-  .paso .num{font-family:'Bricolage Grotesque',sans-serif;font-size:2.6rem;font-weight:800;color:var(--naranja);line-height:1}
-  .paso h3{font-size:1.15rem;font-weight:800;margin:14px 0 8px}
-  .paso p{color:var(--tinta-suave);font-size:.97rem;font-weight:500}
+  .pasos{margin-top:44px;display:grid;grid-template-columns:1fr}
+  .paso{padding:26px 0;border-top:1px solid var(--linea)}
+  .paso:last-child{border-bottom:1px solid var(--linea)}
+  .paso .num{font-size:2.8rem;font-weight:800;color:var(--naranja);line-height:1;letter-spacing:-.03em}
+  .paso h3{font-size:1.2rem;margin:12px 0 6px}
+  .paso p{color:var(--tinta-suave);font-size:1rem;max-width:40ch}
 
-  /* CTA final */
-  .cta-final{text-align:center;position:relative;overflow:hidden;padding:110px 24px}
-  .cta-final h2{max-width:16ch;margin:0 auto}
-  .cta-final .sec-intro{margin-left:auto;margin-right:auto}
-  .cta-final .btn{margin-top:36px;font-size:1.05rem;padding:18px 36px}
-
-  footer{padding:44px 0 60px;font-size:.9rem;color:var(--tinta-suave);font-weight:500}
-  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  footer a{color:var(--tinta-suave)}
-
-  a:focus-visible,.btn:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:6px}
-
-  /* ---------- BOTÓN FLOTANTE WHATSAPP ---------- */
-  .wsp-flotante{
-    position:fixed;bottom:22px;right:22px;z-index:80;
-    width:58px;height:58px;border-radius:50%;
-    background:#25D366;display:flex;align-items:center;justify-content:center;
-    box-shadow:0 8px 24px rgba(37,211,102,.45);
-    transition:transform .15s ease;
+  /* preguntas */
+  .preguntas{margin-top:36px;max-width:760px}
+  .preguntas details{border-top:1px solid var(--linea)}
+  .preguntas details:last-child{border-bottom:1px solid var(--linea)}
+  .preguntas summary{
+    list-style:none;cursor:pointer;font-weight:700;font-size:1.12rem;padding:20px 44px 20px 0;position:relative;line-height:1.3;
   }
-  .wsp-flotante:hover{transform:scale(1.08)}
-  .wsp-flotante svg{width:30px;height:30px;fill:#fff}
+  .preguntas summary::-webkit-details-marker{display:none}
+  .preguntas summary::after{
+    content:"+";position:absolute;right:4px;top:50%;translate:0 -50%;
+    font-size:1.7rem;font-weight:500;color:var(--naranja);line-height:1;transition:rotate .2s ease;
+  }
+  .preguntas details[open] summary::after{rotate:45deg}
+  .preguntas details p{color:var(--tinta-suave);padding:0 0 22px;max-width:60ch}
 
-  /* ---------- FORMULARIO DE CONTACTO ---------- */
-  .form-zona{background:var(--blanco);border-radius:32px;padding:64px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
+  /* formulario */
+  .form-zona{display:grid;grid-template-columns:1fr;gap:28px}
   .form-zona h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
-  .form-campos{display:flex;flex-direction:column;gap:14px}
-  .form-campos label{font-weight:700;font-size:.88rem}
-  .form-campos input,.form-campos select,.form-campos textarea{
-    font-family:'Manrope',sans-serif;font-size:1rem;font-weight:500;color:var(--tinta);
+  .form-campos{display:flex;flex-direction:column;gap:8px}
+  .form-campos label{font-weight:700;font-size:.9rem;margin-top:8px}
+  .form-campos input,.form-campos textarea{
+    font-family:inherit;font-size:1rem;color:var(--tinta);
     background:var(--crema);border:2px solid transparent;border-radius:14px;
     padding:14px 16px;width:100%;transition:border-color .15s ease;
   }
-  .form-campos input:focus,.form-campos select:focus,.form-campos textarea:focus{outline:none;border-color:var(--naranja)}
-  .form-campos textarea{resize:vertical;min-height:90px}
-  .form-campos button{
-    font-family:'Manrope',sans-serif;font-weight:800;font-size:1rem;color:#fff;
-    background:var(--naranja);border:none;border-radius:999px;padding:16px 28px;
-    cursor:pointer;margin-top:6px;transition:background .15s ease, transform .15s ease;
-  }
-  .form-campos button:hover{background:var(--naranja-hover);transform:translateY(-2px)}
-  .form-nota{font-size:.85rem;color:var(--tinta-suave);font-weight:500}
-  @media(max-width:820px){
-    .form-zona{grid-template-columns:1fr;padding:44px 28px;gap:28px}
-  }
+  .form-campos input:focus,.form-campos textarea:focus{outline:none;border-color:var(--naranja)}
+  .form-campos textarea{resize:vertical;min-height:96px}
+  .form-campos .btn{margin-top:14px;width:100%;font-size:1.02rem;padding:16px 28px}
+  .form-nota{font-size:.86rem;color:#463F54;margin-top:6px}
 
-  @media(max-width:820px){
-    section{padding:72px 0}
-    .hooks-inner{grid-template-columns:1fr}
-    .servicios-grid{grid-template-columns:1fr}
-    .hibrido{padding:44px 28px}
-    .hibrido-grid{grid-template-columns:1fr;gap:32px}
-    .pauta{padding:52px 28px}
-    .pauta-grid{grid-template-columns:1fr}
-    .pasos{grid-template-columns:1fr}
+  /* cierre */
+  .cta-final{text-align:center;position:relative;overflow:hidden;padding:88px 24px 104px}
+  .cta-final > :not(.ov){position:relative;z-index:1}
+  .cta-final h2{max-width:16ch;margin:0 auto}
+  .cta-final .sec-intro{margin-left:auto;margin-right:auto}
+  .cta-final .btn{margin-top:32px;font-size:1.05rem;padding:18px 34px}
+
+  footer{background:var(--tinta);color:rgba(248,243,237,.7);padding:48px 0 calc(96px + env(safe-area-inset-bottom));font-size:.95rem}
+  .footer-inner{display:flex;flex-direction:column;gap:28px}
+  .footer-inner img{height:52px;width:auto}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none}
+  footer a{color:var(--crema);text-decoration:none;font-weight:600;padding:6px 0;display:inline-block}
+  footer a:hover{color:var(--naranja)}
+
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:8px}
+
+  /* botón flotante de WhatsApp */
+  .wsp-flotante{
+    position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:18px;z-index:80;
+    width:56px;height:56px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease;
+  }
+  .wsp-flotante:active{transform:scale(.94)}
+  .wsp-flotante svg{width:30px;height:30px;fill:#fff}
+
+  /* ---------- PANTALLAS GRANDES ---------- */
+  @media(min-width:700px){
+    .hooks-inner{grid-template-columns:repeat(3,1fr);gap:0 36px}
+    .hook{border-bottom:1px solid var(--linea)}
+    .servicios-grid{grid-template-columns:repeat(2,1fr);gap:0 48px}
+    .servicio:nth-last-child(2){border-bottom:1px solid var(--linea)}
+    .pasos{grid-template-columns:repeat(3,1fr);gap:0 36px}
+    .paso{border-bottom:1px solid var(--linea)}
+    .casos{grid-template-columns:repeat(2,1fr)}
+    .caso-grande{grid-column:1 / -1}
+    .caso-grande .cifras{grid-template-columns:repeat(4,1fr)}
+    .trio{grid-template-columns:repeat(3,1fr);gap:0 32px}
+    .salud-lista{grid-template-columns:repeat(3,1fr);gap:0 32px}
+    .dos-col{grid-template-columns:1fr 1fr;gap:48px}
+    .bloque{padding:64px 52px}
+    .form-zona{grid-template-columns:1fr 1fr;gap:48px}
+    .footer-inner{flex-direction:row;justify-content:space-between;align-items:center}
+    .pieza{width:232px}
+  }
+  @media(min-width:860px){
+    section{padding:96px 0}
+    header{padding:84px 0 96px}
+    .nav-links{display:flex}
+    .menu-btn,.menu-panel,.menu-panel.abierto{display:none}
+    .logo img{height:46px}
+    .hero-tag{font-size:.88rem}
+    .hero-sub{font-size:1.18rem}
+    .galeria{padding-left:max(24px,calc((100vw - var(--ancho))/2 + 24px));padding-right:24px;scroll-padding-left:max(24px,calc((100vw - var(--ancho))/2 + 24px))}
   }
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Principal">
   <div class="nav-inner">
-    <a class="wordmark" href="#top"><span class="iso"></span>grid <small>MEDIA LAB</small></a>
-    <a class="btn btn-sm" href="https://wa.me/51926995327?text=Hola%20Grid%2C%20quiero%20que%20revisen%20mis%20redes" target="_blank" rel="noopener">Hablemos</a>
+    <a class="logo" href="#top" aria-label="Grid Media Lab, inicio"><img src="logo-color.png" alt="grid LAB" width="1165" height="546"></a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#reel">Trabajo</a></li>
+      <li><a href="#casos">Casos</a></li>
+      <li><a href="#proceso">Cómo trabajamos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-acciones">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menú</button>
+      <a class="btn btn-sm" href="https://wa.me/51926995327?text=Hola%20Grid%2C%20quiero%20que%20revisen%20mis%20redes" target="_blank" rel="noopener">Hablemos</a>
+    </div>
+  </div>
+  <div class="menu-panel" id="menu-panel">
+    <a href="#servicios">Servicios</a>
+    <a href="#reel">Trabajo</a>
+    <a href="#casos">Casos</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#contacto">Contacto</a>
   </div>
 </nav>
 
 <header id="top">
-  <div class="blob blob-durazno flota" style="width:180px;height:210px;top:60px;left:-60px;opacity:.8"></div>
-  <div class="blob blob-naranja flota-lento" style="width:120px;height:140px;top:120px;right:-30px"></div>
-  <div class="blob blob-lila flota" style="width:90px;height:104px;bottom:40px;left:12%;opacity:.7"></div>
+  <div class="ov ov-durazno flota-lento" style="width:190px;height:230px;top:-70px;left:-90px;rotate:-22deg"></div>
+  <div class="ov ov-naranja flota" style="width:120px;height:146px;top:-74px;left:-18px;rotate:16deg"></div>
+  <div class="ov ov-lavanda flota" style="width:170px;height:204px;bottom:-124px;right:-84px;rotate:24deg"></div>
+  <div class="ov ov-durazno flota-lento" style="width:104px;height:124px;bottom:-84px;right:22px;rotate:-18deg"></div>
 
   <div class="wrap" style="position:relative;z-index:1">
     <span class="hero-tag reveal">Producción · Contenido · Web · Ads</span>
@@ -294,11 +405,11 @@
 
 <div class="clientes">
   <div class="clientes-label reveal">Marcas que ya confiaron en nosotros</div>
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Dermanova</span><span>Dermatólogos Asociados</span><span>Dr. Carlos Echevarría</span><span>Life Center</span><span>Dr. Sergio Wong</span><span>Peruderm</span>
-      <span>Dermanova</span><span>Dermatólogos Asociados</span><span>Dr. Carlos Echevarría</span><span>Life Center</span><span>Dr. Sergio Wong</span><span>Peruderm</span>
-    </div>
+  <div class="marquee">
+    <ul class="marquee-track">
+      <li>Dermanova</li><li>Dermatólogos Asociados</li><li>Dr. Carlos Echevarría</li><li>Dr. Sergio Wong</li><li>Peruderm</li><li>Lupher</li><li>Grupo IFAB</li>
+      <li aria-hidden="true">Dermanova</li><li aria-hidden="true">Dermatólogos Asociados</li><li aria-hidden="true">Dr. Carlos Echevarría</li><li aria-hidden="true">Dr. Sergio Wong</li><li aria-hidden="true">Peruderm</li><li aria-hidden="true">Lupher</li><li aria-hidden="true">Grupo IFAB</li>
+    </ul>
   </div>
 </div>
 
@@ -310,51 +421,57 @@
 
     <div class="servicios-grid">
       <div class="servicio reveal">
-        <div class="dot"></div>
+        <div class="par"></div>
         <h3>Producción audiovisual</h3>
         <p>Reels, entrevistas, spots y material publicitario con dirección creativa incluida. Grabamos donde estés — tu local, tu clínica, tu oficina — con calidad de comercial.</p>
       </div>
-      <div class="servicio reveal reveal-d1">
-        <div class="dot"></div>
+      <div class="servicio reveal">
+        <div class="par"></div>
         <h3>Contenido para redes</h3>
-        <p>Guiones, diseño y calendario alineados a tu marca y a lo que tu público de verdad quiere ver. Publicamos, respondemos y ajustamos cada semana.</p>
+        <p>Guiones, diseño y calendario alineados a tu marca y a lo que tu público de verdad quiere ver. Publicamos, ajustamos cada semana y te reportamos con números claros.</p>
       </div>
       <div class="servicio reveal">
-        <div class="dot"></div>
+        <div class="par"></div>
+        <h3>Congresos y eventos</h3>
+        <p>Cubrimos tu evento de principio a fin: entrevistas a ponentes, talleres, resumen de cada día y piezas listas para publicar mientras todavía está pasando.</p>
+      </div>
+      <div class="servicio reveal">
+        <div class="par"></div>
         <h3>Web y e-commerce</h3>
         <p>Sitios modernos que cargan rápido y convierten: informativos, tiendas online o portafolios. Tu marca también necesita una casa propia, no solo redes.</p>
       </div>
-      <div class="servicio reveal reveal-d1">
-        <div class="dot"></div>
-        <h3>Branding</h3>
-        <p>Construimos cómo tu marca se ve, habla y se recuerda: identidad visual, tono y manual de marca. Porque antes de que te elijan, tienen que poder reconocerte — y antes de reconocerte, tienes que significar algo.</p>
+      <div class="servicio reveal">
+        <div class="par"></div>
+        <h3>Apps y herramientas a medida</h3>
+        <p>Cuando una web no alcanza: aplicaciones para congresos, paneles de seguimiento y herramientas internas hechas para tu forma de trabajar.</p>
       </div>
       <div class="servicio reveal">
-        <div class="dot"></div>
+        <div class="par"></div>
         <h3>Respuestas automáticas 24/7</h3>
         <p>Alguien comenta tu Reel o pregunta el precio por DM a las 11 de la noche — y le responde tu marca al instante: precios, horarios, ubicación, y lo deriva a tu WhatsApp listo para comprar o agendar. Los interesados no esperan hasta mañana: o les respondes tú, o les responde tu competencia.</p>
       </div>
-      <div class="servicio reveal reveal-d1">
-        <div class="dot"></div>
+      <div class="servicio reveal">
+        <div class="par"></div>
         <h3>Email y club de clientes</h3>
         <p>Convertimos a tus compradores en clientes frecuentes: se registran con un QR en tu local y se enteran de promos y descuentos antes que nadie. Una lista propia que no depende de ningún algoritmo — el canal más rentable y menos usado.</p>
+      </div>
+      <div class="servicio reveal">
+        <div class="par"></div>
+        <h3>Branding</h3>
+        <p>Construimos cómo tu marca se ve, habla y se recuerda: identidad visual, tono y manual de marca. Porque antes de que te elijan, tienen que poder reconocerte.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="reel" style="padding-top:20px">
+<section id="reel" style="padding-top:8px">
   <div class="wrap centrado">
     <span class="sec-tag reveal">Nuestro trabajo</span>
     <h2 class="reveal reveal-d1">Hecho para verse donde importa: en el celular</h2>
     <div class="reel-zona">
       <div class="telefono reveal">
-        <!-- Reemplaza el placeholder por tu showreel vertical (9:16):
-             <video src="/showreel-vertical.mp4" autoplay muted loop playsinline></video> -->
-        <div class="reel-placeholder">
-          <div class="play-circulo"></div>
-          [ SHOWREEL VERTICAL 9:16 ]
-        </div>
+        <video id="showreel" src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline preload="none" aria-label="Showreel de Grid Media Lab"></video>
+        <button class="sonido-btn" type="button" id="sonido-btn" aria-pressed="false">Activar sonido</button>
       </div>
       <ul class="reel-notas reveal reveal-d2">
         <li>Formato vertical nativo para Reels y TikTok</li>
@@ -364,15 +481,61 @@
       </ul>
     </div>
   </div>
+
+  <div class="wrap">
+    <div class="galeria-cab reveal">
+      <h3>Piezas publicadas</h3>
+      <span>Desliza →</span>
+    </div>
+  </div>
+  <div class="galeria" id="galeria">
+    <div class="pieza">
+      <button class="pieza-video" type="button" data-video="media/reel-peruderm-manifiesto.mp4" aria-label="Reproducir: Peruderm, manifiesto del congreso">
+        <img src="media/reel-peruderm-manifiesto.jpg" alt="" loading="lazy" width="540" height="960"><span class="play"></span>
+      </button>
+      <strong>Peruderm</strong><small>Manifiesto del congreso</small>
+    </div>
+    <div class="pieza">
+      <button class="pieza-video" type="button" data-video="media/reel-wong-glp1.mp4" aria-label="Reproducir: Dr. Sergio Wong, reel educativo">
+        <img src="media/reel-wong-glp1.jpg" alt="" loading="lazy" width="540" height="960"><span class="play"></span>
+      </button>
+      <strong>Dr. Sergio Wong</strong><small>Reel educativo con animación</small>
+    </div>
+    <div class="pieza">
+      <button class="pieza-video" type="button" data-video="media/reel-da-prioridad.mp4" aria-label="Reproducir: Dermatólogos Asociados, reel de marca">
+        <img src="media/reel-da-prioridad.jpg" alt="" loading="lazy" width="540" height="960"><span class="play"></span>
+      </button>
+      <strong>Dermatólogos Asociados</strong><small>Reel de marca</small>
+    </div>
+    <div class="pieza">
+      <button class="pieza-video" type="button" data-video="media/reel-peruderm-expositores.mp4" aria-label="Reproducir: Peruderm, expositores">
+        <img src="media/reel-peruderm-expositores.jpg" alt="" loading="lazy" width="540" height="960"><span class="play"></span>
+      </button>
+      <strong>Peruderm</strong><small>Expositores en el congreso</small>
+    </div>
+    <div class="pieza">
+      <button class="pieza-video" type="button" data-video="media/reel-wong-peso.mp4" aria-label="Reproducir: Dr. Sergio Wong, doctor a cámara">
+        <img src="media/reel-wong-peso.jpg" alt="" loading="lazy" width="540" height="960"><span class="play"></span>
+      </button>
+      <strong>Dr. Sergio Wong</strong><small>Doctor a cámara</small>
+    </div>
+    <div class="pieza">
+      <button class="pieza-video" type="button" data-video="media/reel-peruderm-taller.mp4" aria-label="Reproducir: Peruderm, anuncio de taller">
+        <img src="media/reel-peruderm-taller.jpg" alt="" loading="lazy" width="540" height="960"><span class="play"></span>
+      </button>
+      <strong>Peruderm</strong><small>Anuncio de taller con gráfica animada</small>
+    </div>
+  </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="hibrido">
-      <div class="blob blob-durazno flota-lento" style="width:160px;height:185px;bottom:-60px;right:-50px;opacity:.6"></div>
+    <div class="bloque bloque-lavanda">
+      <div class="ov ov-durazno flota-lento" style="width:170px;height:204px;bottom:-84px;right:-56px;rotate:-20deg"></div>
+      <div class="ov ov-naranja flota" style="width:84px;height:100px;bottom:-52px;right:74px;rotate:18deg"></div>
       <span class="sec-tag reveal">Cómo lo logramos</span>
       <h2 class="reveal reveal-d1">Rodaje real. Estrategia que escala.</h2>
-      <div class="hibrido-grid" style="margin-top:40px">
+      <div class="dos-col">
         <div class="reveal">
           <h3>Lo real <span class="pill">CÁMARA</span></h3>
           <p>Tu rostro, tu equipo, tu espacio. Grabamos con dirección profesional porque la confianza no se genera con stock: se genera contigo en pantalla. Y cuando suma, potenciamos con tomas de IA para producir más sin perder calidad.</p>
@@ -386,23 +549,97 @@
   </div>
 </section>
 
+<section id="salud" style="padding-top:0">
+  <div class="wrap">
+    <div class="bloque bloque-tinta oscuro">
+      <div class="ov ov-naranja flota" style="width:150px;height:180px;top:-76px;right:-50px;rotate:20deg"></div>
+      <div class="ov ov-durazno flota-lento" style="width:84px;height:100px;top:52px;right:56px;rotate:-16deg"></div>
+      <span class="sec-tag reveal">Especialistas en salud</span>
+      <h2 class="reveal reveal-d1">Sabemos comunicar medicina</h2>
+      <p class="sec-intro reveal reveal-d2">La mayoría de nuestras marcas son médicos, clínicas y congresos médicos. Conocemos el rubro por dentro, y eso se nota en cada pieza.</p>
+      <ul class="salud-lista">
+        <li class="reveal">
+          <h3>Lenguaje claro, sin promesas</h3>
+          <p>Explicamos tratamientos de forma que cualquiera entienda, sin prometer resultados ni sonar a diagnóstico.</p>
+        </li>
+        <li class="reveal reveal-d1">
+          <h3>Respeto por el paciente</h3>
+          <p>Cuidamos la privacidad de quienes aparecen en cámara y de sus datos, dentro y fuera del consultorio.</p>
+        </li>
+        <li class="reveal reveal-d2">
+          <h3>El doctor como protagonista</h3>
+          <p>Guiones pensados para que el especialista se vea como es: alguien que sabe y que da confianza.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="casos" style="padding-top:0">
+  <div class="wrap">
+    <span class="sec-tag reveal">Casos</span>
+    <h2 class="reveal reveal-d1">Lo que pasa cuando hay estrategia detrás</h2>
+    <p class="sec-intro reveal reveal-d2">Números y trabajos reales, sacados de los reportes que entregamos a cada marca.</p>
+
+    <div class="casos">
+      <article class="caso caso-grande reveal">
+        <div class="caso-cliente">Peruderm · Pauta digital</div>
+        <h3>Un congreso de dermatología presentado en cuatro países en una semana</h3>
+        <p>Campaña en Facebook e Instagram para el Congreso Peruderm Latinoamericano 2026, dirigida a audiencias de dermatología en Colombia, Ecuador, Chile y México.</p>
+        <div class="cifras">
+          <div><b>15 362</b><span>cuentas alcanzadas</span></div>
+          <div><b>1 060</b><span>clics en el anuncio</span></div>
+          <div><b>5,59 %</b><span>de clics por impresión</span></div>
+          <div><b>694</b><span>visitas a la web del congreso</span></div>
+        </div>
+        <p class="caso-fuente">Fuente: Meta Ads, pauta del 8 al 15 de octubre de 2026.</p>
+      </article>
+
+      <article class="caso reveal">
+        <div class="caso-cliente">Dr. Sergio Wong · Redes</div>
+        <h3>Reportes que dicen qué grabar después</h3>
+        <p>Analizamos 12 reels en Instagram, TikTok y Facebook para encontrar qué temas y qué ganchos funcionan mejor con su público. Con eso definimos la siguiente serie de videos.</p>
+      </article>
+
+      <article class="caso reveal reveal-d1">
+        <div class="caso-cliente">Peruderm · Congreso</div>
+        <h3>Cobertura de un congreso internacional</h3>
+        <p>Entrevistas a ponentes, talleres y resúmenes del evento, más una aplicación web con la información del congreso para los asistentes.</p>
+      </article>
+
+      <article class="caso reveal">
+        <div class="caso-cliente">Lupher · Señalética</div>
+        <h3>Reels de obra para una empresa de letreros</h3>
+        <p>Videos cortos de cada instalación — letreros, letras corpóreas y pantallas — publicados en Instagram y LinkedIn.</p>
+      </article>
+
+      <article class="caso reveal reveal-d1">
+        <div class="caso-cliente">Grupo IFAB · Industria</div>
+        <h3>Web y redes para equipos de climatización</h3>
+        <p>Sitio web y piezas para redes de una empresa que vende equipos para refrescar restaurantes, terrazas y plantas industriales.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="pauta" style="padding-top:0">
   <div class="wrap">
-    <div class="pauta">
-      <div class="blob blob-naranja flota" style="width:140px;height:160px;top:-50px;right:-40px;opacity:.9"></div>
+    <div class="bloque bloque-tinta oscuro">
+      <div class="ov ov-naranja flota" style="width:150px;height:180px;top:-76px;right:-50px;rotate:20deg"></div>
+      <div class="ov ov-durazno flota-lento" style="width:84px;height:100px;top:52px;right:56px;rotate:-16deg"></div>
       <span class="sec-tag reveal">Pauta digital</span>
       <h2 class="reveal reveal-d1">El contenido atrae. Los anuncios multiplican.</h2>
       <p class="sec-intro reveal reveal-d2">Creamos, configuramos y gestionamos campañas orientadas a resultados: ventas, leads y visibilidad. No prendemos anuncios por prender — amplificamos lo que ya probamos que funciona.</p>
-      <div class="pauta-grid">
-        <div class="pauta-item reveal">
+      <div class="trio">
+        <div class="reveal">
           <h3>Meta Ads</h3>
           <p>Instagram y Facebook: donde tu cliente pasa horas al día. Segmentación fina y creativos que no parecen anuncios.</p>
         </div>
-        <div class="pauta-item reveal reveal-d1">
+        <div class="reveal reveal-d1">
           <h3>Google Ads</h3>
           <p>Aparece exactamente cuando te están buscando. Intención pura convertida en clientes.</p>
         </div>
-        <div class="pauta-item reveal reveal-d2">
+        <div class="reveal reveal-d2">
           <h3>TikTok Ads</h3>
           <p>El alcance más barato del momento para marcas que se atreven a hablar como habla la gente.</p>
         </div>
@@ -436,39 +673,66 @@
   </div>
 </section>
 
+<section id="preguntas" style="padding-top:0">
+  <div class="wrap">
+    <span class="sec-tag reveal">Preguntas frecuentes</span>
+    <h2 class="reveal reveal-d1">Lo que casi todos preguntan antes de empezar</h2>
+    <div class="preguntas reveal reveal-d2">
+      <details>
+        <summary>¿Cuánto cuesta trabajar con ustedes?</summary>
+        <p>Depende de lo que tu marca necesite. Primero hacemos un diagnóstico sin costo y después te enviamos una propuesta a medida con entregables y cronograma, para que sepas exactamente qué recibes.</p>
+      </details>
+      <details>
+        <summary>¿Dónde graban?</summary>
+        <p>Donde estés: tu local, tu clínica o tu oficina. Vamos con el equipo y la dirección creativa.</p>
+      </details>
+      <details>
+        <summary>¿Qué incluye el servicio?</summary>
+        <p>Un solo equipo graba, edita, escribe, publica y mide. No tienes que coordinar entre varios proveedores.</p>
+      </details>
+      <details>
+        <summary>¿Usan inteligencia artificial?</summary>
+        <p>La base siempre es rodaje real, contigo en pantalla. Sumamos tomas hechas con IA solo cuando mejoran la pieza.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto demoran en responder?</summary>
+        <p>Menos de 24 horas. Escríbenos por WhatsApp o déjanos tus datos aquí abajo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section id="contacto" style="padding-top:0">
   <div class="wrap">
-    <div class="form-zona">
-      <div class="blob blob-lila flota-lento" style="width:130px;height:150px;top:-50px;right:-40px;opacity:.6"></div>
-      <div style="position:relative;z-index:1">
+    <div class="bloque bloque-durazno form-zona">
+      <div class="ov ov-lavanda flota-lento" style="width:150px;height:180px;top:-70px;right:-50px;rotate:22deg"></div>
+      <div class="ov ov-naranja flota" style="width:70px;height:84px;top:-40px;right:64px;rotate:-16deg"></div>
+      <div>
         <span class="sec-tag reveal">¿Prefieres que te escribamos?</span>
         <h2 class="reveal reveal-d1">Déjanos tus datos y te contactamos</h2>
         <p class="sec-intro reveal reveal-d2" style="max-width:38ch">Cuéntanos de tu marca en dos líneas y te respondemos en menos de 24 horas con los primeros pasos.</p>
       </div>
-      <!-- IMPORTANTE: reemplaza TU-CORREO@gmail.com por el correo real de Grid.
-           FormSubmit enviará cada formulario a ese correo (gratis, sin backend).
-           La primera vez que alguien envíe, FormSubmit te mandará un correo de activación: confírmalo y listo. -->
-      <form class="form-campos" action="https://formsubmit.co/leo2901.lv@gmail.com" method="POST" style="position:relative;z-index:1">
+      <form class="form-campos" action="https://formsubmit.co/leo2901.lv@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Nuevo lead desde gridmedialab 🚀">
         <input type="hidden" name="_captcha" value="false">
         <label for="f-nombre">Nombre</label>
-        <input id="f-nombre" type="text" name="nombre" placeholder="Tu nombre" required>
+        <input id="f-nombre" type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
         <label for="f-wsp">WhatsApp</label>
-        <input id="f-wsp" type="tel" name="whatsapp" placeholder="+51 999 999 999" required>
+        <input id="f-wsp" type="tel" name="whatsapp" placeholder="+51 999 999 999" autocomplete="tel" required>
         <label for="f-marca">Tu marca o negocio</label>
-        <input id="f-marca" type="text" name="marca" placeholder="Nombre de tu marca / rubro">
+        <input id="f-marca" type="text" name="marca" placeholder="Nombre de tu marca / rubro" autocomplete="organization">
         <label for="f-msg">¿Qué necesitas?</label>
         <textarea id="f-msg" name="mensaje" placeholder="Ej: quiero contenido mensual para mi clínica"></textarea>
-        <button type="submit">Quiero que me contacten</button>
+        <button class="btn" type="submit">Quiero que me contacten</button>
         <p class="form-nota">Sin spam. Solo te escribimos para ayudarte con tu marca.</p>
       </form>
     </div>
   </div>
 </section>
 
-<section class="cta-final" style="padding-top:20px">
-  <div class="blob blob-durazno flota" style="width:200px;height:230px;bottom:-80px;left:-70px;opacity:.7"></div>
-  <div class="blob blob-lila flota-lento" style="width:110px;height:126px;top:30px;right:8%;opacity:.8"></div>
+<section class="cta-final" style="padding-top:24px">
+  <div class="ov ov-durazno flota" style="width:200px;height:240px;bottom:-110px;left:-80px;rotate:-22deg"></div>
+  <div class="ov ov-naranja flota-lento" style="width:110px;height:132px;bottom:-70px;left:54px;rotate:16deg"></div>
   <span class="sec-tag reveal">¿Empezamos?</span>
   <h2 class="reveal reveal-d1">Tu marca ya existe. Ahora hagamos que la vean.</h2>
   <p class="sec-intro reveal reveal-d2">Escríbenos y te decimos, gratis y sin compromiso, qué haríamos primero con tus redes.</p>
@@ -477,29 +741,101 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <div>© 2026 Grid Media Lab · Lima, Perú</div>
-    <div><a href="https://instagram.com/grid.medialab" target="_blank" rel="noopener">Instagram</a></div>
+    <div>
+      <img src="logo-color-claro.png" alt="grid LAB" width="1165" height="546" loading="lazy">
+      <p style="margin-top:16px">© 2026 Grid Media Lab · Lima, Perú</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#reel">Trabajo</a></li>
+      <li><a href="#casos">Casos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="https://instagram.com/grid.medialab" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://wa.me/51926995327" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
   </div>
 </footer>
 
 <a class="wsp-flotante" href="https://wa.me/51926995327?text=Hola%20Grid%2C%20quiero%20que%20revisen%20mis%20redes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
 </a>
 
 <script>
-  // Entrada del título del hero
-  window.addEventListener('load', function(){
+(function(){
+  // Entrada del título
+  function entrada(){
     document.getElementById('hero-titulo').classList.add('cargado');
     document.querySelectorAll('header .reveal').forEach(function(el){el.classList.add('visible')});
+  }
+  if(document.readyState === 'complete'){entrada()} else {window.addEventListener('load', entrada)}
+  setTimeout(entrada, 1500);
+
+  // Aparición al hacer scroll
+  var revelables = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+      });
+    },{threshold:.12});
+    revelables.forEach(function(el){obs.observe(el)});
+  } else {
+    revelables.forEach(function(el){el.classList.add('visible')});
+  }
+
+  // Menú del celular
+  var menuBtn = document.querySelector('.menu-btn');
+  var panel = document.getElementById('menu-panel');
+  function cerrarMenu(){panel.classList.remove('abierto');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='Menú'}
+  menuBtn.addEventListener('click', function(){
+    var abierto = panel.classList.toggle('abierto');
+    menuBtn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    menuBtn.textContent = abierto ? 'Cerrar' : 'Menú';
+  });
+  panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click', cerrarMenu)});
+
+  // Showreel: se reproduce solo cuando está a la vista
+  var reel = document.getElementById('showreel');
+  var sonidoBtn = document.getElementById('sonido-btn');
+  var quietos = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !quietos){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){var p = reel.play(); if(p && p.catch){p.catch(function(){})}}
+        else {reel.pause()}
+      });
+    },{threshold:.5}).observe(reel);
+  }
+  sonidoBtn.addEventListener('click', function(){
+    pausarGaleria();
+    reel.muted = !reel.muted;
+    sonidoBtn.textContent = reel.muted ? 'Activar sonido' : 'Quitar sonido';
+    sonidoBtn.setAttribute('aria-pressed', reel.muted ? 'false' : 'true');
+    var p = reel.play(); if(p && p.catch){p.catch(function(){})}
   });
 
-  // Reveal al hacer scroll
-  var obs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+  // Galería: cada reel carga recién cuando lo tocas
+  function pausarGaleria(salvo){
+    document.querySelectorAll('.pieza-video video').forEach(function(v){if(v !== salvo){v.pause()}});
+  }
+  document.querySelectorAll('.pieza-video').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = btn.querySelector('video');
+      if(!v){
+        v = document.createElement('video');
+        v.src = btn.getAttribute('data-video');
+        v.playsInline = true; v.setAttribute('playsinline','');
+        v.controls = true; v.preload = 'auto';
+        btn.appendChild(v);
+        var play = btn.querySelector('.play'); if(play){play.remove()}
+        v.addEventListener('click', function(ev){ev.stopPropagation()});
+      }
+      if(!reel.muted){reel.muted = true; sonidoBtn.textContent = 'Activar sonido'; sonidoBtn.setAttribute('aria-pressed','false')}
+      pausarGaleria(v);
+      var p = v.play(); if(p && p.catch){p.catch(function(){})}
     });
-  },{threshold:.18});
-  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+  });
+})();
 </script>
 
 </body>
